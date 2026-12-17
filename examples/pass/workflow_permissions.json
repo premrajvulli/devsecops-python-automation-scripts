@@ -1,0 +1,14 @@
+{
+  "jobs": {
+    "build": {
+      "steps": [
+        {
+          "uses": "./build"
+        }
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  }
+}

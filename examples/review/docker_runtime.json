@@ -1,0 +1,11 @@
+{
+  "Config": {
+    "User": "0:1000"
+  },
+  "HostConfig": {
+    "Privileged": false,
+    "ReadonlyRootfs": true,
+    "CapAdd": []
+  },
+  "Mounts": []
+}

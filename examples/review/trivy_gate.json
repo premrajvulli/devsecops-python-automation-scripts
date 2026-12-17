@@ -1,0 +1,13 @@
+{
+  "Results": [
+    {
+      "Target": "app",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "DEMO-1",
+          "Severity": "CRITICAL"
+        }
+      ]
+    }
+  ]
+}
