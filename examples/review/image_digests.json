@@ -1,0 +1,16 @@
+{
+  "kind": "Pod",
+  "spec": {
+    "containers": [
+      {
+        "name": "api",
+        "image": "api@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "initContainers": [
+      {
+        "image": "migrate:stable"
+      }
+    ]
+  }
+}

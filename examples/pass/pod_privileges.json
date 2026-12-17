@@ -1,0 +1,22 @@
+{
+  "kind": "Pod",
+  "spec": {
+    "containers": [
+      {
+        "name": "api",
+        "image": "api@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "securityContext": {
+          "allowPrivilegeEscalation": false,
+          "capabilities": {
+            "drop": [
+              "ALL"
+            ]
+          }
+        }
+      }
+    ],
+    "securityContext": {
+      "runAsNonRoot": true
+    }
+  }
+}

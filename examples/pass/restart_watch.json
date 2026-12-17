@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "kind": "Pod",
+      "status": {
+        "containerStatuses": [
+          {
+            "restartCount": 0,
+            "state": {
+              "running": {}
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

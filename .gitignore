@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.tfstate*
+reports/
+.terraform/
+*.pem
+*.key
+.ruff_cache/

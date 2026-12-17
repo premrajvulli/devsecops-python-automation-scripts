@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "kind": "Pod",
+      "status": {
+        "containerStatuses": [
+          {
+            "restartCount": 4,
+            "state": {
+              "waiting": {
+                "reason": "CrashLoopBackOff"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

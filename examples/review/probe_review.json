@@ -1,0 +1,17 @@
+{
+  "kind": "Pod",
+  "spec": {
+    "containers": [
+      {
+        "name": "api",
+        "image": "api@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "readinessProbe": {
+          "httpGet": {
+            "path": "/ready",
+            "port": 8000
+          }
+        }
+      }
+    ]
+  }
+}
