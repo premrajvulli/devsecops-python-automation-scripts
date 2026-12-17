@@ -1,0 +1,13 @@
+{
+  "resource_changes": [
+    {
+      "address": "aws_db_instance.orders",
+      "mode": "managed",
+      "change": {
+        "actions": [
+          "update"
+        ]
+      }
+    }
+  ]
+}

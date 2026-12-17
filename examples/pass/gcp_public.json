@@ -1,0 +1,10 @@
+{
+  "bindings": [
+    {
+      "role": "roles/storage.objectViewer",
+      "members": [
+        "group:platform@example.org"
+      ]
+    }
+  ]
+}
