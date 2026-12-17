@@ -67,6 +67,75 @@ class TestCommands(unittest.TestCase):
             ),
         )
 
+    def example(self, name, kind="pass"):
+        return json.loads((EXAMPLES / kind / (name + ".json")).read_text())
+
+    def test_network_ipv6_and_all_protocols(self):
+        rule = {"IpProtocol": "-1", "Ipv6Ranges": [{"CidrIpv6": "::/0"}]}
+        report = self.invoke(
+            "admin_ingress",
+            json.dumps({"SecurityGroups": [{"IpPermissions": [rule]}]}),
+            1,
+        )
+        self.assertEqual(len(report["findings"]), 2)
+
+    def test_null_and_malformed_scan(self):
+        self.invoke("trivy_gate", '{"Results":[{"Vulnerabilities":null}]}', 0)
+        self.invoke("trivy_gate", '{"Results":[{"Vulnerabilities":{}}]}', 2)
+        self.invoke("trivy_gate", '{"Results":[]}', 2)
+
+    def test_no_traffic(self):
+        obj = self.example("slo_burn")
+        obj["5m"] = {"requests": 0, "errors": 0}
+        self.invoke("slo_burn", json.dumps(obj), 2)
+
+    def test_spike_alone_does_not_page(self):
+        obj = self.example("slo_burn", "review")
+        obj["5m"]["errors"] = 0
+        self.invoke("slo_burn", json.dumps(obj), 0)
+
+    def test_small_sample(self):
+        obj = self.example("canary_latency")
+        obj["canary_ms"].pop()
+        self.invoke("canary_latency", json.dumps(obj), 2)
+
+    def test_pool_ceiling(self):
+        obj = self.example("db_connections", "review")
+        obj["other_clients"] = 10
+        self.invoke("db_connections", json.dumps(obj), 0)
+        obj["other_clients"] = 11
+        self.invoke("db_connections", json.dumps(obj), 1)
+
+    def test_future_backup(self):
+        obj = self.example("backup_age")
+        obj["jobs"][0]["finished_at"] = "2028-12-01T08:00:00Z"
+        self.invoke("backup_age", json.dumps(obj), 2)
+
+    def test_exact_expiry(self):
+        obj = self.example("cert_window")
+        obj["checked_at"] = obj["not_after"]
+        self.invoke("cert_window", json.dumps(obj), 1)
+
+    def test_missing_file(self):
+        self.invoke("disk_pressure", ROOT / "missing-fixture.json", 2)
+
+    def test_job_override(self):
+        obj = self.example("workflow_permissions")
+        obj["jobs"]["build"]["permissions"] = {"contents": "write"}
+        self.invoke("workflow_permissions", json.dumps(obj), 1)
+
+    def test_init_and_ephemeral(self):
+        pod = self.example("image_digests")
+        pod["spec"]["ephemeralContainers"] = [{"image": "debug:latest"}]
+        self.invoke("image_digests", json.dumps({"kind": "List", "items": [pod]}), 1)
+
+    def test_both_replacement_orders(self):
+        doc = self.example("plan_deletes", "review")
+        doc["resource_changes"][0]["change"]["actions"].reverse()
+        self.assertIn(
+            "replacement", str(self.invoke("plan_deletes", json.dumps(doc), 1))
+        )
+
 
 def scenario(name, case, status):
     def test(self):

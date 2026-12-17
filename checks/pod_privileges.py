@@ -1,5 +1,5 @@
 from pods import containers, workloads
-from shared import run
+from shared import require, run
 
 
 def check(data):
@@ -20,6 +20,10 @@ def check(data):
             ):
                 yield f"{label} {pos} must disable privileges and escalation"
             caps = sc.get("capabilities", {})
+            require(
+                isinstance(caps.get("drop", []), list)
+                and isinstance(caps.get("add", []), list)
+            )
             if "ALL" not in caps.get("drop", []) or set(caps.get("add", [])) - {
                 "NET_BIND_SERVICE"
             }:

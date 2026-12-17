@@ -1,0 +1,11 @@
+{
+  "target": 0.999,
+  "5m": {
+    "requests": 500,
+    "errors": 10
+  },
+  "1h": {
+    "requests": 10000,
+    "errors": 200
+  }
+}

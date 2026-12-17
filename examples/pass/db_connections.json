@@ -1,0 +1,10 @@
+{
+  "replicas": 3,
+  "max_surge": 1,
+  "workers_per_pod": 2,
+  "pool_size": 5,
+  "max_overflow": 3,
+  "max_connections": 100,
+  "reserved": 10,
+  "other_clients": 15
+}
